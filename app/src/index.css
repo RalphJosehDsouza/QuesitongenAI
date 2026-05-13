@@ -1,0 +1,327 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+  
+  body {
+    background: #F5F0E8;
+    font-family: 'Epilogue', sans-serif;
+    color: #0D0D0D;
+    min-height: 100vh;
+  }
+  
+  /* Noise texture overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 9999;
+  }
+}
+
+@layer components {
+  /* ── Brutalist Card ───────────────────────────────────────── */
+  .card-brutal {
+    @apply bg-white border-[3px] border-ink shadow-brutal p-6;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+  
+  .card-brutal:hover {
+    transform: translate(-2px, -2px);
+    @apply shadow-brutal-md;
+  }
+  
+  /* ── Brutalist Buttons ────────────────────────────────────── */
+  .btn {
+    @apply border-[3px] border-ink shadow-brutal font-mono text-xs uppercase tracking-widest px-6 py-3 cursor-pointer;
+    transition: all 100ms ease;
+  }
+  
+  .btn:hover {
+    transform: translate(-2px, -2px);
+    @apply shadow-brutal-md;
+  }
+  
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+  
+  .btn-yellow { @apply btn bg-yellow text-ink; }
+  .btn-dark   { @apply btn bg-ink text-bg; }
+  .btn-pink   { @apply btn bg-pink text-white; }
+  .btn-cyan   { @apply btn bg-cyan text-ink; }
+  .btn-ghost  { @apply btn bg-transparent; }
+  
+  /* ── Brutalist Input ──────────────────────────────────────── */
+  .input-brutal {
+    @apply border-[3px] border-ink bg-white w-full px-4 py-3 font-body text-sm outline-none;
+    transition: box-shadow 100ms, border-color 200ms;
+  }
+  
+  .input-brutal:focus {
+    @apply shadow-brutal;
+  }
+  
+  .input-brutal::placeholder {
+    color: rgba(13, 13, 13, 0.35);
+  }
+  
+  /* ── Brutalist Textarea ───────────────────────────────────── */
+  .textarea-brutal {
+    @apply border-[3px] border-ink bg-white w-full px-4 py-3 font-body text-sm outline-none resize-none;
+    transition: box-shadow 100ms, border-color 200ms;
+  }
+  
+  .textarea-brutal:focus {
+    @apply shadow-brutal;
+  }
+  
+  .textarea-brutal::placeholder {
+    color: rgba(13, 13, 13, 0.35);
+  }
+  
+  /* ── Badges ───────────────────────────────────────────────── */
+  .badge {
+    @apply border-[2px] border-ink font-mono text-[11px] uppercase tracking-wide px-2 py-0.5;
+  }
+  
+  .badge-easy   { @apply badge bg-green text-ink; }
+  .badge-medium { @apply badge bg-yellow text-ink; }
+  .badge-hard   { @apply badge bg-pink text-white; }
+  .badge-bloom  { @apply badge bg-ink text-bg; }
+  .badge-length { @apply badge bg-cyan text-ink; }
+  .badge-time   { @apply badge bg-orange text-white; }
+  
+  /* ── Display Typography ───────────────────────────────────── */
+  .display-xl {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 8vw, 120px);
+    letter-spacing: 0.02em;
+    line-height: 0.95;
+  }
+  
+  .display-lg {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 72px);
+    letter-spacing: 0.02em;
+  }
+  
+  .display-md {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 3vw, 48px);
+    letter-spacing: 0.02em;
+  }
+  
+  .display-sm {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(24px, 3vw, 32px);
+    letter-spacing: 0.02em;
+  }
+  
+  /* ── Mono Labels ──────────────────────────────────────────── */
+  .mono-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  
+  /* ── Body Typography ──────────────────────────────────────── */
+  .body-lg {
+    font-family: 'Epilogue', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  
+  .body-md {
+    font-family: 'Epilogue', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  
+  /* ── Progress Bar ─────────────────────────────────────────── */
+  .progress-brutal {
+    @apply border-[3px] border-ink bg-white h-6 overflow-hidden;
+  }
+  
+  .progress-brutal-fill {
+    @apply h-full transition-all duration-500;
+  }
+  
+  /* ── Rotating Square Loader ───────────────────────────────── */
+  .loader-square {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #0D0D0D;
+    animation: spin-square 1s linear infinite;
+  }
+  
+  @keyframes spin-square {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  /* ── Staggered Animations ─────────────────────────────────── */
+  .stagger-1 { animation-delay: 0ms; }
+  .stagger-2 { animation-delay: 100ms; }
+  .stagger-3 { animation-delay: 200ms; }
+  .stagger-4 { animation-delay: 300ms; }
+  .stagger-5 { animation-delay: 400ms; }
+  
+  /* ── Fade In Up ───────────────────────────────────────────── */
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+    opacity: 0;
+  }
+  
+  /* ── Slide In Right ───────────────────────────────────────── */
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(100px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  .animate-slide-in-right {
+    animation: slide-in-right 0.4s ease-out forwards;
+  }
+  
+  /* ── Scale In ─────────────────────────────────────────────── */
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  .animate-scale-in {
+    animation: scale-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  
+  /* ── Shake ────────────────────────────────────────────────── */
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  
+  .animate-shake {
+    animation: shake 0.3s ease-in-out;
+  }
+  
+  /* ── Float (background blobs) ─────────────────────────────── */
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, -30px); }
+  }
+  
+  @keyframes float-delayed {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-20px, 20px); }
+  }
+  
+  .animate-float {
+    animation: float 8s ease-in-out infinite;
+  }
+  
+  .animate-float-delayed {
+    animation: float-delayed 10s ease-in-out infinite;
+    animation-delay: 2s;
+  }
+  
+  /* ── Background Grid Pattern ──────────────────────────────── */
+  .bg-grid-pattern {
+    background-image: 
+      linear-gradient(rgba(245, 240, 232, 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245, 240, 232, 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+/* ── Scrollbar Styling ────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F0E8;
+  border-left: 3px solid #0D0D0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0D0D0D;
+  border: 2px solid #F5F0E8;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3D3D3D;
+}
+
+/* ── Selection Styling ────────────────────────────────────────── */
+::selection {
+  background: #FFE600;
+  color: #0D0D0D;
+}
